@@ -1,0 +1,67 @@
+/* ==========================================================================
+   Project figures: images and videos with captions on portfolio pages
+   Usage:
+     <figure class="fig"> <img> <figcaption> </figure>
+     <div class="fig-row"> <figure class="fig">…</figure> <figure class="fig">…</figure> </div>
+   ========================================================================== */
+
+.page__content {
+  .fig {
+    display: block;
+    margin: 2em auto;
+    text-align: center;
+
+    img,
+    video {
+      display: block;
+      width: 100%;
+      margin: 0 auto;
+      border-radius: 6px;
+      border: 1px solid var(--global-border-color);
+    }
+
+    figcaption {
+      margin-top: 0.6em;
+      font-size: 0.8em;
+      line-height: 1.45;
+      color: var(--global-fig-caption-color, var(--global-text-color-light));
+    }
+  }
+
+  /* Width limits for single figures */
+  .fig--narrow { max-width: 380px; }   /* vertical phone photos / videos */
+  .fig--medium { max-width: 620px; }
+
+  /* Two figures side by side */
+  .fig-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin: 2em 0;
+    align-items: start;
+
+    .fig { margin: 0; }
+
+    &.fig-row--narrow {
+      max-width: 620px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* Same height for every image in the row */
+    &.fig-row--landscape img, &.fig-row--landscape video { aspect-ratio: 4 / 3; object-fit: cover; }
+    &.fig-row--portrait img, &.fig-row--portrait video { aspect-ratio: 3 / 4; object-fit: cover; }
+    &.fig-row--wide img, &.fig-row--wide video { aspect-ratio: 16 / 9; object-fit: cover; }
+
+    /* Mixed orientations: same box, whole image visible */
+    &.fig-row--contain img, &.fig-row--contain video {
+      aspect-ratio: 4 / 3;
+      object-fit: contain;
+      background: var(--global-code-background-color, #f6f8fa);
+    }
+  }
+
+  @media (max-width: 600px) {
+    .fig-row { grid-template-columns: 1fr; }
+  }
+}
